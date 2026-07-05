@@ -1,0 +1,28 @@
+{
+  "qInfo": {
+    "qId": "8b25040c-54a5-47ca-9a34-9dda308f5396",
+    "qType": "measure"
+  },
+  "qMeasure": {
+    "qLabel": "Affaires introduites Année courante",
+    "qDef": " {$<FactType={'INTRODUITE'}, PeriodLevel = {'YEAR'}, ObsYear = {\"$(=Year(Today()))\"}>} Count(DISTINCT %AffaireID)",
+    "qGrouping": "N",
+    "qExpressions": [],
+    "qActiveExpression": 0,
+    "qNumFormat": {
+      "qType": "F",
+      "qnDec": 2,
+      "qUseThou": 0,
+      "qFmt": "# ##0",
+      "qDec": ",",
+      "qThou": " "
+    },
+    "coloring": {},
+    "isCustomFormatted": false
+  },
+  "qMetaDef": {
+    "title": "Affaires introduites Année courante",
+    "description": "",
+    "tags": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "qInfo": {
+    "qId": "zwkjkW",
+    "qType": "measure"
+  },
+  "qMeasure": {
+    "qLabel": "Affaires pendantes",
+    "qDef": "Pick(\r\n    Match(GetObjectField(0), 'ObsYear', 'ObsYearMonth', 'ObsDay'),\n    Count(DISTINCT {$<FactType={'EN_COURS'}, PeriodLevel={'YEAR'}>} %AffaireID),\n    Count(DISTINCT {$<FactType={'EN_COURS'}, PeriodLevel={'MONTH'}>} %AffaireID),\n    Count(DISTINCT {$<FactType={'EN_COURS'}, PeriodLevel={'DAY'}>} %AffaireID)\n)",
+    "qGrouping": "N",
+    "qExpressions": [],
+    "qActiveExpression": 0,
+    "qNumFormat": {
+      "qType": "F",
+      "qnDec": 2,
+      "qUseThou": 0,
+      "qFmt": "# ##0",
+      "qDec": ",",
+      "qThou": " "
+    },
+    "coloring": {},
+    "isCustomFormatted": false
+  },
+  "qMetaDef": {
+    "title": "Affaires pendantes",
+    "description": "",
+    "tags": []
+  }
+}

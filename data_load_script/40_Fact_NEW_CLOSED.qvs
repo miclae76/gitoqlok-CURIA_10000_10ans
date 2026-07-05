@@ -1,0 +1,64 @@
+///$tab 40_Fact_NEW_CLOSED
+/*
+Compute Fact table for NEW and CLOSED AFFAIRS 
+*/
+
+// NEW - in YEAR
+FactFlux:
+NoConcatenate
+LOAD
+    autonumber('YEAR|' & Year(DATE_INTRODUCTION)) as %ObsPeriodID,
+    %AffaireID,
+    'INTRODUITE' as FactType
+Resident Affaires
+Where not IsNull(DATE_INTRODUCTION);
+
+
+//NEW -  in MONTH
+Concatenate(FactFlux)
+LOAD
+    autonumber('MONTH|' & Date(MonthStart(DATE_INTRODUCTION), 'YYYY-MM')) as %ObsPeriodID,
+    %AffaireID,
+    'INTRODUITE' as FactType
+Resident Affaires
+Where not IsNull(DATE_INTRODUCTION);
+
+
+//NEW  by DAY
+
+Concatenate(FactFlux)
+LOAD
+    autonumber('DAY|' & Date(DATE_INTRODUCTION, 'YYYY-MM-DD')) as %ObsPeriodID,
+    %AffaireID,
+    'INTRODUITE' as FactType
+Resident Affaires
+Where not IsNull(DATE_INTRODUCTION);
+
+
+//CLOSED in YEAR
+Concatenate(FactFlux)
+LOAD
+    autonumber('YEAR|' & Year(DATE_CLOTURE)) as %ObsPeriodID,
+    %AffaireID,
+    'CLOTUREE' as FactType
+Resident Affaires
+Where not IsNull(DATE_CLOTURE);
+
+
+//CLOSED in MONTH
+Concatenate(FactFlux)
+LOAD
+    autonumber('MONTH|' & Date(MonthStart(DATE_CLOTURE), 'YYYY-MM')) as %ObsPeriodID,
+    %AffaireID,
+    'CLOTUREE' as FactType
+Resident Affaires
+Where not IsNull(DATE_CLOTURE);
+
+//CLOSED in DAY
+Concatenate(FactFlux)
+LOAD
+    autonumber('DAY|' & Date(DATE_CLOTURE, 'YYYY-MM-DD')) as %ObsPeriodID,
+    %AffaireID,
+    'CLOTUREE' as FactType
+Resident Affaires
+Where not IsNull(DATE_CLOTURE);

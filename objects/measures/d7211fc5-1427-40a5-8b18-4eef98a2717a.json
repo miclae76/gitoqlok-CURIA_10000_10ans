@@ -1,0 +1,29 @@
+{
+  "qInfo": {
+    "qId": "d7211fc5-1427-40a5-8b18-4eef98a2717a",
+    "qType": "measure"
+  },
+  "qMeasure": {
+    "qLabel": "Affaires clôturées Année",
+    "qDef": " {$<FactType={'CLOTUREE'}, PeriodLevel = {'YEAR'}, ObsYear = {\"$(=Max(ObsYear))\"}>} Count(DISTINCT %AffaireID)",
+    "qGrouping": "N",
+    "qExpressions": [],
+    "qActiveExpression": 0,
+    "qLabelExpression": "='Affaires clôturées en '&Max(ObsYear)",
+    "qNumFormat": {
+      "qType": "F",
+      "qnDec": 2,
+      "qUseThou": 0,
+      "qFmt": "# ##0",
+      "qDec": ",",
+      "qThou": " "
+    },
+    "coloring": {},
+    "isCustomFormatted": false
+  },
+  "qMetaDef": {
+    "title": "Affaires clôturées Année",
+    "description": "",
+    "tags": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "qInfo": {
+    "qId": "SPhXF",
+    "qType": "measure"
+  },
+  "qMeasure": {
+    "qLabel": "Affaires introduites",
+    "qDef": " {$<FactType={'INTRODUITE'}>} Count(DISTINCT %AffaireID)",
+    "qGrouping": "N",
+    "qExpressions": [],
+    "qActiveExpression": 0,
+    "qNumFormat": {
+      "qType": "F",
+      "qnDec": 2,
+      "qUseThou": 0,
+      "qFmt": "# ##0",
+      "qDec": ",",
+      "qThou": " "
+    },
+    "coloring": {},
+    "isCustomFormatted": false
+  },
+  "qMetaDef": {
+    "title": "Affaires introduites",
+    "description": "",
+    "tags": []
+  }
+}

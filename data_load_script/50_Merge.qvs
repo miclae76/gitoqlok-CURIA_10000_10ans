@@ -1,0 +1,22 @@
+///$tab 50_Merge
+/*
+MERGE in Single Fact 
+*/
+FactAffairesPeriod:
+NoConcatenate
+LOAD
+    %ObsPeriodID,
+    %AffaireID,
+    FactType
+Resident FactEnCours;
+
+
+Concatenate(FactAffairesPeriod)
+LOAD
+    %ObsPeriodID,
+    %AffaireID,
+    FactType
+Resident FactFlux;
+
+
+DROP Tables FactEnCours, FactFlux;

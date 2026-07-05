@@ -1,0 +1,446 @@
+[
+  {
+    "qName": "%AffaireID",
+    "qTags": [
+      "$key",
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "Affaires",
+      "FactAffairesPeriod"
+    ]
+  },
+  {
+    "qName": "%ObsPeriodID",
+    "qTags": [
+      "$key",
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "PeriodicSnapshots",
+      "FactAffairesPeriod"
+    ]
+  },
+  {
+    "qName": "DATE_ATTRIBUTION",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DATE_AUDIENCE",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DATE_CLOTURE",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DATE_CONCLUSIONS",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DATE_DECISION",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DATE_FIN_EN_COURS",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DATE_INTRODUCTION",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DEPARTEMENT_RESPONSABLE",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DEPARTEMENT_RESPONSABLE_CODE",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "DUREE_JOURS",
+    "qTags": [
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "EST_AFFAIRE_CLOTUREE",
+    "qTags": [
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "EST_AFFAIRE_OUVERTE",
+    "qTags": [
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "EST_SENSIBLE",
+    "qTags": [
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "EST_URGENTE",
+    "qTags": [
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "ETAT_AFFAIRE",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "ETAT_AFFAIRE_CODE",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "ETAT_PHASE",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "FORMATION_CODE",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "FORMATION_LIBELLE",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "FactType",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "FactAffairesPeriod"
+    ]
+  },
+  {
+    "qName": "JURIDICTION",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "MATIERE_PRINCIPALE",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "NB_JUGES_FORMATION",
+    "qTags": [
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "NUMERO_AFFAIRE",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "ObsDate",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "PeriodicSnapshots"
+    ]
+  },
+  {
+    "qName": "ObsDay",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "PeriodicSnapshots"
+    ]
+  },
+  {
+    "qName": "ObsSort",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "PeriodicSnapshots"
+    ]
+  },
+  {
+    "qName": "ObsYear",
+    "qTags": [
+      "$numeric",
+      "$integer"
+    ],
+    "qSrcTables": [
+      "PeriodicSnapshots"
+    ]
+  },
+  {
+    "qName": "ObsYearMonth",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "PeriodicSnapshots"
+    ]
+  },
+  {
+    "qName": "ObsYearMonthKey",
+    "qTags": [
+      "$numeric",
+      "$integer",
+      "$timestamp",
+      "$date"
+    ],
+    "qSrcTables": [
+      "PeriodicSnapshots"
+    ]
+  },
+  {
+    "qName": "PERSONNE_RESPONSABLE_PRINCIPAL",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "POLE_RESPONSABLE",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "PRIORITE",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "PROCEDURE_ARCHETYPE",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "PROCEDURE_ARCHETYPE_CODE",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "PROCEDURE_COMPLEXITE",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "PROCEDURE_FAMILLE",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "PeriodLevel",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "PeriodicSnapshots"
+    ]
+  },
+  {
+    "qName": "ROLE_RESPONSABLE_PRINCIPAL",
+    "qTags": [
+      "$ascii",
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "STATUT_ACTUEL",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  },
+  {
+    "qName": "SUMMARY",
+    "qTags": [
+      "$text"
+    ],
+    "qSrcTables": [
+      "Affaires"
+    ]
+  }
+]

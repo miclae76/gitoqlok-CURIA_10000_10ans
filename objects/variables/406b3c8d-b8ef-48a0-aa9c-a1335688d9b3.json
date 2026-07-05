@@ -1,0 +1,15 @@
+{
+  "qInfo": {
+    "qId": "406b3c8d-b8ef-48a0-aa9c-a1335688d9b3",
+    "qType": "variable"
+  },
+  "qMetaDef": {},
+  "qName": "vEndDate",
+  "qNumberPresentation": {
+    "qType": "U",
+    "qnDec": 10,
+    "qUseThou": 0
+  },
+  "qDefinition": "Pick(\r\n    Match(\n        GetObjectField(0),\n        'ObsYear',\n        'ObsYearMonth',\n        'ObsDay'\n    ),\n    ObsYearEndDate,\n    ObsMonthEndDate,\n    ObsDayEndDate\n)",
+  "tags": []
+}

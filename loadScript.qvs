@@ -1,0 +1,364 @@
+///$tab 00_Main
+SET ThousandSep=' ';
+SET DecimalSep=',';
+SET MoneyThousandSep=' ';
+SET MoneyDecimalSep=',';
+SET MoneyFormat='# ##0,00 €;-# ##0,00 €';
+SET TimeFormat='h:mm:ss TT';
+SET DateFormat='YYYY-MM-DD';
+SET TimestampFormat='YYYY-MM-DD hh:mm:ss';
+SET FirstWeekDay=6;
+SET BrokenWeeks=1;
+SET ReferenceDay=0;
+SET FirstMonthOfYear=1;
+SET CollationLocale='en-US';
+SET CreateSearchIndexOnReload=1;
+SET MonthNames='Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec';
+SET LongMonthNames='January;February;March;April;May;June;July;August;September;October;November;December';
+SET DayNames='Mon;Tue;Wed;Thu;Fri;Sat;Sun';
+SET LongDayNames='Monday;Tuesday;Wednesday;Thursday;Friday;Saturday;Sunday';
+SET NumericalAbbreviation='3:k;6:M;9:G;12:T;15:P;18:E;21:Z;24:Y;-3:m;-6:μ;-9:n;-12:p;-15:f;-18:a;-21:z;-24:y';
+///$tab 10_Initial Load
+LET vToday = Floor(Today());
+
+Affaires:
+LOAD 
+	*,
+    Date(If(IsNull(DATE_CLOTURE), $(vToday), DATE_CLOTURE-1)) 	as DATE_FIN_EN_COURS,
+    If(IsNull(DATE_CLOTURE), 'Non clôturée',  'Clôturée') 		as STATUT_ACTUEL
+;
+LOAD
+    AutoNumber(NUMERO_AFFAIRE) as %AffaireID,
+    NUMERO_AFFAIRE,
+    JURIDICTION,
+    PROCEDURE_ARCHETYPE_CODE,
+    PROCEDURE_ARCHETYPE,
+    PROCEDURE_FAMILLE,
+    PROCEDURE_COMPLEXITE,
+    FORMATION_CODE,
+    FORMATION_LIBELLE,
+    NB_JUGES_FORMATION,
+    ETAT_AFFAIRE_CODE,
+    ETAT_AFFAIRE,
+    ETAT_PHASE,
+    EST_AFFAIRE_OUVERTE,
+    EST_AFFAIRE_CLOTUREE,
+    DEPARTEMENT_RESPONSABLE_CODE,
+    DEPARTEMENT_RESPONSABLE,
+    POLE_RESPONSABLE,
+    ROLE_RESPONSABLE_PRINCIPAL,
+    PERSONNE_RESPONSABLE_PRINCIPAL,
+    DATE_INTRODUCTION,
+    DATE_ATTRIBUTION,
+    DATE_AUDIENCE,
+    DATE_CONCLUSIONS,
+    DATE_DECISION,
+    DATE_CLOTURE,
+    DUREE_JOURS,
+    PRIORITE,
+    EST_URGENTE,
+    EST_SENSIBLE,
+    MATIERE_PRINCIPALE,
+    SUMMARY
+FROM [lib://AttachedFiles/CURIA_10000_10ans_FR_football_summary (1).xlsx]
+(ooxml, embedded labels, table is CURIA_10000_FR);
+
+///$tab 20_Calendar
+//Generate master calendar bounds
+TmpBounds:
+LOAD
+    Min(DATE_INTRODUCTION) as MinDate,
+    $(vToday) as MaxDate
+Resident Affaires;
+
+LET vMinDate = Num(Peek('MinDate', 0, 'TmpBounds'));
+LET vMaxDate = Num(Peek('MaxDate', 0, 'TmpBounds'));
+
+DROP Table TmpBounds;
+
+
+// Periodic snapshots
+/* This table contains:
+- 1 row per year
+- 1 row per month
+- 1 row per day
+
+ObsDate is the snapshot date:
+- past year: 31/12
+- current year: Today()
+- past month: last day of the month
+- current month: Today()
+- day: the day itself
+*/
+
+PeriodicSnapshots:
+// Level YEAR
+LOAD
+    autonumber('YEAR|' & Year(AddYears(YearStart($(vMinDate)), IterNo() - 1))) as %ObsPeriodID,
+
+    'YEAR' as PeriodLevel,
+
+    Year(AddYears(YearStart($(vMinDate)), IterNo() - 1)) as ObsYear,
+
+    Null() as ObsYearMonth,
+    Null() as ObsYearMonthKey,
+    Null() as ObsDay,
+
+    Date(RangeMin(
+            floor(YearEnd(AddYears(YearStart($(vMinDate)), IterNo() - 1))),
+            $(vToday)
+    )) as ObsDate,
+
+    Num(YearStart(AddYears(YearStart($(vMinDate)), IterNo() - 1))) as ObsSort
+
+AutoGenerate 1
+While YearStart(AddYears(YearStart($(vMinDate)), IterNo() - 1)) <= YearStart($(vMaxDate));
+
+
+// Level MONTH
+Concatenate(PeriodicSnapshots)
+LOAD
+     AUtonumber('MONTH|' & Date(MonthStart(AddMonths(MonthStart($(vMinDate)), IterNo() - 1)), 'YYYY-MM')) as %ObsPeriodID,
+
+    'MONTH' as PeriodLevel,
+
+    Year(AddMonths(MonthStart($(vMinDate)), IterNo() - 1)) 								as ObsYear,
+    text(MonthName(AddMonths(MonthStart($(vMinDate)), IterNo() - 1))) 					as ObsYearMonth,
+    Date(MonthStart(AddMonths(MonthStart($(vMinDate)), IterNo() - 1)), 'YYYY-MM') 		as ObsYearMonthKey,
+    Null() as ObsDay,
+
+    Date(RangeMin(
+            floor(MonthEnd(AddMonths(MonthStart($(vMinDate)), IterNo() - 1))),
+            $(vToday)
+    )) as ObsDate,
+
+    Num(MonthStart(AddMonths(MonthStart($(vMinDate)), IterNo() - 1))) as ObsSort
+
+AutoGenerate 1
+While MonthStart(AddMonths(MonthStart($(vMinDate)), IterNo() - 1)) <= MonthStart($(vMaxDate));
+
+
+// Level DAY
+Concatenate(PeriodicSnapshots)
+LOAD
+     AutoNumber('DAY|' & Date($(vMinDate) + IterNo() - 1, 'YYYY-MM-DD')) as %ObsPeriodID,
+
+    'DAY' as PeriodLevel,
+
+    Year(Date($(vMinDate) + IterNo() - 1)) 								as ObsYear,
+    text(MonthName(Date($(vMinDate) + IterNo() - 1))) 					as ObsYearMonth,
+    Date(MonthStart(Date($(vMinDate) + IterNo() - 1)), 'YYYY-MM') 		as ObsYearMonthKey,
+    Text(Date($(vMinDate) + IterNo() - 1, 'YYYY-MM-DD')) 				as ObsDay,
+    Date($(vMinDate) + IterNo() - 1) 									as ObsDate,
+
+    Num(Date($(vMinDate) + IterNo() - 1)) as ObsSort
+
+AutoGenerate 1
+While $(vMinDate) + IterNo() - 1 <= $(vMaxDate);
+///$tab 30_Fact_PENDING
+// Compute Fact for pending affairs using interval match 
+// YEAR
+TmpObsYear:
+NoConcatenate
+LOAD
+    %ObsPeriodID,
+    ObsDate
+Resident PeriodicSnapshots
+Where PeriodLevel = 'YEAR';
+
+TmpMatchYear:
+IntervalMatch (ObsDate) LOAD DATE_INTRODUCTION, DATE_FIN_EN_COURS Resident Affaires;
+
+
+Left Join (TmpMatchYear)
+LOAD
+    DATE_INTRODUCTION,
+    DATE_FIN_EN_COURS,
+    %AffaireID
+Resident Affaires;
+
+Left Join (TmpMatchYear)
+LOAD
+    ObsDate,
+    %ObsPeriodID
+Resident TmpObsYear;
+
+FactEnCours:
+NoConcatenate
+LOAD DISTINCT
+    %ObsPeriodID,
+    %AffaireID,
+    'EN_COURS' as FactType
+Resident TmpMatchYear
+Where Len(Trim(%ObsPeriodID)) > 0
+  and Len(Trim(%AffaireID)) > 0;
+
+
+DROP Tables TmpObsYear, TmpMatchYear;
+
+
+//Mois
+TmpObsMonth:
+NoConcatenate
+LOAD
+    %ObsPeriodID,
+    ObsDate
+Resident PeriodicSnapshots
+Where PeriodLevel = 'MONTH';
+
+TmpMatchMonth:
+IntervalMatch (ObsDate) LOAD DATE_INTRODUCTION, DATE_FIN_EN_COURS Resident Affaires;
+
+
+Left Join (TmpMatchMonth)
+LOAD
+    DATE_INTRODUCTION,
+    DATE_FIN_EN_COURS,
+    %AffaireID
+Resident Affaires;
+
+Left Join (TmpMatchMonth)
+LOAD
+    ObsDate,
+    %ObsPeriodID
+Resident TmpObsMonth;
+
+Concatenate(FactEnCours)
+LOAD DISTINCT
+    %ObsPeriodID,
+    %AffaireID,
+    'EN_COURS' as FactType
+Resident TmpMatchMonth
+Where Len(Trim(%ObsPeriodID)) > 0   and Len(Trim(%AffaireID)) > 0;
+
+
+DROP Tables TmpObsMonth, TmpMatchMonth;
+
+
+// Day
+TmpObsDay:
+NoConcatenate
+LOAD
+    %ObsPeriodID,
+    ObsDate
+Resident PeriodicSnapshots
+Where PeriodLevel = 'DAY';
+
+
+TmpMatchDay:
+IntervalMatch (ObsDate) LOAD DATE_INTRODUCTION, DATE_FIN_EN_COURS Resident Affaires;
+
+Left Join (TmpMatchDay)
+LOAD
+    DATE_INTRODUCTION,
+    DATE_FIN_EN_COURS,
+    %AffaireID
+Resident Affaires;
+
+Left Join (TmpMatchDay)
+LOAD
+    ObsDate,
+    %ObsPeriodID
+Resident TmpObsDay;
+
+
+Concatenate(FactEnCours)
+LOAD DISTINCT
+    %ObsPeriodID,
+    %AffaireID,
+    'EN_COURS' as FactType
+Resident TmpMatchDay
+Where Len(Trim(%ObsPeriodID)) > 0
+  and Len(Trim(%AffaireID)) > 0;
+
+
+DROP Tables TmpObsDay, TmpMatchDay;
+
+///$tab 40_Fact_NEW_CLOSED
+/*
+Compute Fact table for NEW and CLOSED AFFAIRS 
+*/
+
+// NEW - in YEAR
+FactFlux:
+NoConcatenate
+LOAD
+    autonumber('YEAR|' & Year(DATE_INTRODUCTION)) as %ObsPeriodID,
+    %AffaireID,
+    'INTRODUITE' as FactType
+Resident Affaires
+Where not IsNull(DATE_INTRODUCTION);
+
+
+//NEW -  in MONTH
+Concatenate(FactFlux)
+LOAD
+    autonumber('MONTH|' & Date(MonthStart(DATE_INTRODUCTION), 'YYYY-MM')) as %ObsPeriodID,
+    %AffaireID,
+    'INTRODUITE' as FactType
+Resident Affaires
+Where not IsNull(DATE_INTRODUCTION);
+
+
+//NEW  by DAY
+
+Concatenate(FactFlux)
+LOAD
+    autonumber('DAY|' & Date(DATE_INTRODUCTION, 'YYYY-MM-DD')) as %ObsPeriodID,
+    %AffaireID,
+    'INTRODUITE' as FactType
+Resident Affaires
+Where not IsNull(DATE_INTRODUCTION);
+
+
+//CLOSED in YEAR
+Concatenate(FactFlux)
+LOAD
+    autonumber('YEAR|' & Year(DATE_CLOTURE)) as %ObsPeriodID,
+    %AffaireID,
+    'CLOTUREE' as FactType
+Resident Affaires
+Where not IsNull(DATE_CLOTURE);
+
+
+//CLOSED in MONTH
+Concatenate(FactFlux)
+LOAD
+    autonumber('MONTH|' & Date(MonthStart(DATE_CLOTURE), 'YYYY-MM')) as %ObsPeriodID,
+    %AffaireID,
+    'CLOTUREE' as FactType
+Resident Affaires
+Where not IsNull(DATE_CLOTURE);
+
+//CLOSED in DAY
+Concatenate(FactFlux)
+LOAD
+    autonumber('DAY|' & Date(DATE_CLOTURE, 'YYYY-MM-DD')) as %ObsPeriodID,
+    %AffaireID,
+    'CLOTUREE' as FactType
+Resident Affaires
+Where not IsNull(DATE_CLOTURE);
+///$tab 50_Merge
+/*
+MERGE in Single Fact 
+*/
+FactAffairesPeriod:
+NoConcatenate
+LOAD
+    %ObsPeriodID,
+    %AffaireID,
+    FactType
+Resident FactEnCours;
+
+
+Concatenate(FactAffairesPeriod)
+LOAD
+    %ObsPeriodID,
+    %AffaireID,
+    FactType
+Resident FactFlux;
+
+
+DROP Tables FactEnCours, FactFlux;
+
+///$tab 999_EXIT_SCRIPT

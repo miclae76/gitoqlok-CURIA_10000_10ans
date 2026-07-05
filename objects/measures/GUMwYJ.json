@@ -1,0 +1,28 @@
+{
+  "qInfo": {
+    "qId": "GUMwYJ",
+    "qType": "measure"
+  },
+  "qMeasure": {
+    "qLabel": "Affaires clôturées",
+    "qDef": " {$<FactType={'CLOTUREE'}>} Count(DISTINCT %AffaireID)",
+    "qGrouping": "N",
+    "qExpressions": [],
+    "qActiveExpression": 0,
+    "qNumFormat": {
+      "qType": "F",
+      "qnDec": 2,
+      "qUseThou": 0,
+      "qFmt": "# ##0",
+      "qDec": ",",
+      "qThou": " "
+    },
+    "coloring": {},
+    "isCustomFormatted": false
+  },
+  "qMetaDef": {
+    "title": "Affaires clôturées",
+    "description": "",
+    "tags": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "qInfo": {
+    "qId": "SexagP",
+    "qType": "dimension"
+  },
+  "qDim": {
+    "qGrouping": "H",
+    "qFieldDefs": [
+      "ObsYear",
+      "ObsYearMonth",
+      "ObsDay"
+    ],
+    "qFieldLabels": [],
+    "qAlias": "Calendar",
+    "title": "Calendar",
+    "coloring": {
+      "changeHash": "0.5323739995538659",
+      "hasValueColors": false,
+      "colorMapRef": "SexagP"
+    }
+  },
+  "qMetaDef": {
+    "title": "Calendar",
+    "description": "",
+    "tags": []
+  }
+}

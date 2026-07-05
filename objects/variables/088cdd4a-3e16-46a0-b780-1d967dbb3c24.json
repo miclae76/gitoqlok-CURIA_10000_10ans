@@ -1,0 +1,15 @@
+{
+  "qInfo": {
+    "qId": "088cdd4a-3e16-46a0-b780-1d967dbb3c24",
+    "qType": "variable"
+  },
+  "qMetaDef": {},
+  "qName": "vStartDate",
+  "qNumberPresentation": {
+    "qType": "U",
+    "qnDec": 10,
+    "qUseThou": 0
+  },
+  "qDefinition": "Pick(\r\n    Match(\n        GetObjectField(0),\n        'ObsYear',\n        'ObsYearMonth',\n        'ObsDay'\n    ),\n    ObsYearStartDate,\n    ObsMonthStartDate,\n    ObsDayStartDate\n)",
+  "tags": []
+}

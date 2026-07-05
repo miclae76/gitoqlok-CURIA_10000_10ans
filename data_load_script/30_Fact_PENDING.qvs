@@ -1,0 +1,118 @@
+///$tab 30_Fact_PENDING
+// Compute Fact for pending affairs using interval match 
+// YEAR
+TmpObsYear:
+NoConcatenate
+LOAD
+    %ObsPeriodID,
+    ObsDate
+Resident PeriodicSnapshots
+Where PeriodLevel = 'YEAR';
+
+TmpMatchYear:
+IntervalMatch (ObsDate) LOAD DATE_INTRODUCTION, DATE_FIN_EN_COURS Resident Affaires;
+
+
+Left Join (TmpMatchYear)
+LOAD
+    DATE_INTRODUCTION,
+    DATE_FIN_EN_COURS,
+    %AffaireID
+Resident Affaires;
+
+Left Join (TmpMatchYear)
+LOAD
+    ObsDate,
+    %ObsPeriodID
+Resident TmpObsYear;
+
+FactEnCours:
+NoConcatenate
+LOAD DISTINCT
+    %ObsPeriodID,
+    %AffaireID,
+    'EN_COURS' as FactType
+Resident TmpMatchYear
+Where Len(Trim(%ObsPeriodID)) > 0
+  and Len(Trim(%AffaireID)) > 0;
+
+
+DROP Tables TmpObsYear, TmpMatchYear;
+
+
+//Mois
+TmpObsMonth:
+NoConcatenate
+LOAD
+    %ObsPeriodID,
+    ObsDate
+Resident PeriodicSnapshots
+Where PeriodLevel = 'MONTH';
+
+TmpMatchMonth:
+IntervalMatch (ObsDate) LOAD DATE_INTRODUCTION, DATE_FIN_EN_COURS Resident Affaires;
+
+
+Left Join (TmpMatchMonth)
+LOAD
+    DATE_INTRODUCTION,
+    DATE_FIN_EN_COURS,
+    %AffaireID
+Resident Affaires;
+
+Left Join (TmpMatchMonth)
+LOAD
+    ObsDate,
+    %ObsPeriodID
+Resident TmpObsMonth;
+
+Concatenate(FactEnCours)
+LOAD DISTINCT
+    %ObsPeriodID,
+    %AffaireID,
+    'EN_COURS' as FactType
+Resident TmpMatchMonth
+Where Len(Trim(%ObsPeriodID)) > 0   and Len(Trim(%AffaireID)) > 0;
+
+
+DROP Tables TmpObsMonth, TmpMatchMonth;
+
+
+// Day
+TmpObsDay:
+NoConcatenate
+LOAD
+    %ObsPeriodID,
+    ObsDate
+Resident PeriodicSnapshots
+Where PeriodLevel = 'DAY';
+
+
+TmpMatchDay:
+IntervalMatch (ObsDate) LOAD DATE_INTRODUCTION, DATE_FIN_EN_COURS Resident Affaires;
+
+Left Join (TmpMatchDay)
+LOAD
+    DATE_INTRODUCTION,
+    DATE_FIN_EN_COURS,
+    %AffaireID
+Resident Affaires;
+
+Left Join (TmpMatchDay)
+LOAD
+    ObsDate,
+    %ObsPeriodID
+Resident TmpObsDay;
+
+
+Concatenate(FactEnCours)
+LOAD DISTINCT
+    %ObsPeriodID,
+    %AffaireID,
+    'EN_COURS' as FactType
+Resident TmpMatchDay
+Where Len(Trim(%ObsPeriodID)) > 0
+  and Len(Trim(%AffaireID)) > 0;
+
+
+DROP Tables TmpObsDay, TmpMatchDay;

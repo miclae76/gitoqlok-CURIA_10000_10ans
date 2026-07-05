@@ -1,0 +1,92 @@
+///$tab 20_Calendar
+//Generate master calendar bounds
+TmpBounds:
+LOAD
+    Min(DATE_INTRODUCTION) as MinDate,
+    $(vToday) as MaxDate
+Resident Affaires;
+
+LET vMinDate = Num(Peek('MinDate', 0, 'TmpBounds'));
+LET vMaxDate = Num(Peek('MaxDate', 0, 'TmpBounds'));
+
+DROP Table TmpBounds;
+
+
+// Periodic snapshots
+/* This table contains:
+- 1 row per year
+- 1 row per month
+- 1 row per day
+
+ObsDate is the snapshot date:
+- past year: 31/12
+- current year: Today()
+- past month: last day of the month
+- current month: Today()
+- day: the day itself
+*/
+
+PeriodicSnapshots:
+// Level YEAR
+LOAD
+    autonumber('YEAR|' & Year(AddYears(YearStart($(vMinDate)), IterNo() - 1))) as %ObsPeriodID,
+
+    'YEAR' as PeriodLevel,
+
+    Year(AddYears(YearStart($(vMinDate)), IterNo() - 1)) as ObsYear,
+
+    Null() as ObsYearMonth,
+    Null() as ObsYearMonthKey,
+    Null() as ObsDay,
+
+    Date(RangeMin(
+            floor(YearEnd(AddYears(YearStart($(vMinDate)), IterNo() - 1))),
+            $(vToday)
+    )) as ObsDate,
+
+    Num(YearStart(AddYears(YearStart($(vMinDate)), IterNo() - 1))) as ObsSort
+
+AutoGenerate 1
+While YearStart(AddYears(YearStart($(vMinDate)), IterNo() - 1)) <= YearStart($(vMaxDate));
+
+
+// Level MONTH
+Concatenate(PeriodicSnapshots)
+LOAD
+     AUtonumber('MONTH|' & Date(MonthStart(AddMonths(MonthStart($(vMinDate)), IterNo() - 1)), 'YYYY-MM')) as %ObsPeriodID,
+
+    'MONTH' as PeriodLevel,
+
+    Year(AddMonths(MonthStart($(vMinDate)), IterNo() - 1)) 								as ObsYear,
+    text(MonthName(AddMonths(MonthStart($(vMinDate)), IterNo() - 1))) 					as ObsYearMonth,
+    Date(MonthStart(AddMonths(MonthStart($(vMinDate)), IterNo() - 1)), 'YYYY-MM') 		as ObsYearMonthKey,
+    Null() as ObsDay,
+
+    Date(RangeMin(
+            floor(MonthEnd(AddMonths(MonthStart($(vMinDate)), IterNo() - 1))),
+            $(vToday)
+    )) as ObsDate,
+
+    Num(MonthStart(AddMonths(MonthStart($(vMinDate)), IterNo() - 1))) as ObsSort
+
+AutoGenerate 1
+While MonthStart(AddMonths(MonthStart($(vMinDate)), IterNo() - 1)) <= MonthStart($(vMaxDate));
+
+
+// Level DAY
+Concatenate(PeriodicSnapshots)
+LOAD
+     AutoNumber('DAY|' & Date($(vMinDate) + IterNo() - 1, 'YYYY-MM-DD')) as %ObsPeriodID,
+
+    'DAY' as PeriodLevel,
+
+    Year(Date($(vMinDate) + IterNo() - 1)) 								as ObsYear,
+    text(MonthName(Date($(vMinDate) + IterNo() - 1))) 					as ObsYearMonth,
+    Date(MonthStart(Date($(vMinDate) + IterNo() - 1)), 'YYYY-MM') 		as ObsYearMonthKey,
+    Text(Date($(vMinDate) + IterNo() - 1, 'YYYY-MM-DD')) 				as ObsDay,
+    Date($(vMinDate) + IterNo() - 1) 									as ObsDate,
+
+    Num(Date($(vMinDate) + IterNo() - 1)) as ObsSort
+
+AutoGenerate 1
+While $(vMinDate) + IterNo() - 1 <= $(vMaxDate);

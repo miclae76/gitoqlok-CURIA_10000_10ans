@@ -1,0 +1,15 @@
+{
+  "qInfo": {
+    "qId": "fd7b19e4-7d6e-4319-80cc-4bd1f2ad0c97",
+    "qType": "variable"
+  },
+  "qMetaDef": {},
+  "qName": "vToday",
+  "qNumberPresentation": {
+    "qType": "U",
+    "qnDec": 10,
+    "qUseThou": 0
+  },
+  "qDefinition": "46208",
+  "qIsScriptCreated": true
+}

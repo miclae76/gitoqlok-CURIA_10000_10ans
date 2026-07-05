@@ -1,0 +1,15 @@
+{
+  "qInfo": {
+    "qId": "f2e785e2-26f9-422b-9fd2-4077670ef3bd",
+    "qType": "variable"
+  },
+  "qMetaDef": {},
+  "qName": "vMinDate",
+  "qNumberPresentation": {
+    "qType": "U",
+    "qnDec": 10,
+    "qUseThou": 0
+  },
+  "qDefinition": "42552",
+  "qIsScriptCreated": true
+}

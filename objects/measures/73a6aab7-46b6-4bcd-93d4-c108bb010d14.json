@@ -1,0 +1,28 @@
+{
+  "qInfo": {
+    "qId": "73a6aab7-46b6-4bcd-93d4-c108bb010d14",
+    "qType": "measure"
+  },
+  "qMeasure": {
+    "qLabel": "Affaires clôturées Année courante",
+    "qDef": " {$<FactType={'CLOTUREE'}, PeriodLevel = {'YEAR'}, ObsYear = {\"$(=Year(Today()))\"}>} Count(DISTINCT %AffaireID)",
+    "qGrouping": "N",
+    "qExpressions": [],
+    "qActiveExpression": 0,
+    "qNumFormat": {
+      "qType": "F",
+      "qnDec": 2,
+      "qUseThou": 0,
+      "qFmt": "# ##0",
+      "qDec": ",",
+      "qThou": " "
+    },
+    "coloring": {},
+    "isCustomFormatted": false
+  },
+  "qMetaDef": {
+    "title": "Affaires clôturées Année courante",
+    "description": "",
+    "tags": []
+  }
+}

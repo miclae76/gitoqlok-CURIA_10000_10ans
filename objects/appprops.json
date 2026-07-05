@@ -1,0 +1,28 @@
+[
+  {
+    "qProperty": {
+      "qInfo": {
+        "qId": "409a347d-1691-47a6-bf0f-732d368f0352",
+        "qType": "appprops"
+      },
+      "qMetaDef": {},
+      "sheetTitleBgColor": {
+        "index": 6,
+        "color": "#006580",
+        "alpha": 1
+      },
+      "sheetTitleGradientColor": "",
+      "sheetTitleColor": "#ffffff",
+      "sheetLogoThumbnail": {
+        "qStaticContentUrlDef": {}
+      },
+      "sheetLogoPosition": "",
+      "rtl": false,
+      "theme": "horizon",
+      "disableCellNavMenu": false,
+      "disableCellContextMenu": false,
+      "chartAnimations": true
+    },
+    "qChildren": []
+  }
+]
