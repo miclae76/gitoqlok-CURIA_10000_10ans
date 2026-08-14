@@ -18,4 +18,3 @@ Affaire summary|
 
 Branch Name|Qlik application
 ---|---
-main|[https://sensedev.agilos.com/sense/app/aa612f56-9708-43dc-8611-3e453653bbda](https://sensedev.agilos.com/sense/app/aa612f56-9708-43dc-8611-3e453653bbda)
